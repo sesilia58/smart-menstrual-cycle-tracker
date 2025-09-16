@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Menstrual Tracking – Sign Up</title>
+
+<!-- NEW: modern.css instead of styles.css -->
+<link rel="stylesheet" href="modern.css" />
+
+<!-- Inter font (same as before) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+    /* ---------------- RESET ---------------- */
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Inter", system-ui, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+
+/* ---------------- GLOBAL THEME ---------------- */
+:root {
+--rose: #ff4d6d;
+--rose-dark: #e43a59;
+--gray-100: #fafbfc;
+--gray-200: #e9eef4;
+--card-bg: hsla(0, 0%, 100%, 0.65);
+--blur: 22px;
+}
+
+/* ---------------- LAYOUT ---------------- */
+body { min-height: 100vh; display: flex; }
+.container { flex: 1; display: flex; width: 100%; }
+
+/* Side image panel */
+.side-image {
+flex: 1 1 55%;
+position: relative;
+overflow: hidden;
+background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 50%, #ffb3c1 100%);
+}
+.side-image img {
+width: 100%;
+height: 60%;
+object-fit: contain;
+object-position: center bottom;
+/* Soft overlay to blend with gradient background */
+filter: brightness(0.9);
+/* Ensure image scales properly */
+max-width: 100%;
+max-height: 60%;
+/* Add padding to prevent zooming */
+padding: 20px;
+position: relative;
+margin-top: 120px;
+}
+.brand {
+position: absolute; 
+top: 5%;
+left: 5%;
+text-align: left;
+font-size: clamp(2rem, 4vw, 3.5rem);
+font-weight: 700;
+color: #fff;
+letter-spacing: 0.05em;
+text-shadow: 
+    2px 2px 0px rgba(0,0,0,0.8),
+    4px 4px 0px rgba(0,0,0,0.4),
+    6px 6px 8px rgba(0,0,0,0.2);
+margin: 0;
+background: linear-gradient(45deg, #fff 30%, #f0f0f0 50%, #fff 70%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+filter: drop-shadow(0 0 2px rgba(0,0,0,0.1));
+}
+.description {
+position: absolute;
+top: 18%;
+left: 5%;
+right: 5%;
+text-align: left;
+color: #000;
+font-size: clamp(1rem, 2vw, 1.2rem);
+line-height: 1.3;
+text-shadow: none;
+}
+.description h3 {
+font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+font-weight: 600;
+margin-bottom: 0.5rem;
+color: #000;
+}
+.description p {
+margin-bottom: 0.5rem;
+opacity: 0.95;
+}
+
+/* Form panel */
+.form-panel {
+flex: 1 1 45%;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 5vmax 2.5rem;
+background: linear-gradient(200deg, var(--gray-100), var(--gray-200));
+}
+
+/* Glassy card */
+.card {
+width: 100%;
+max-width: 420px;
+padding: 2.75rem 2.25rem 2.25rem;
+border-radius: 1.2rem;
+background: var(--card-bg);
+backdrop-filter: blur(var(--blur));
+-webkit-backdrop-filter: blur(var(--blur));
+box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+animation: floatIn 0.8s cubic-bezier(.27,.39,.13,1.25);
+}
+@keyframes floatIn {
+from { transform: translateY(30px) scale(0.98); opacity: 0; }
+}
+
+/* Headline */
+.card h2 {
+font-size: 2rem;
+margin-bottom: 1.6rem;
+text-align: center;
+}
+
+/* Field group */
+.fld { display: flex; flex-direction: column; margin-bottom: 1.15rem; }
+.fld span {
+font-size: 0.88rem;
+margin-bottom: 0.4rem;
+color: #555;
+}
+.fld input {
+padding: 0.78rem 1rem;
+border: 1.5px solid #d3d8e0;
+border-radius: 0.55rem;
+background: #fff;
+font-size: 0.97rem;
+transition: border-color 0.25s, box-shadow 0.25s;
+}
+.fld input:focus {
+border-color: var(--rose);
+box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.25);
+outline: none;
+}
+
+/* Checkbox */
+.chk {
+display: flex; align-items: center; gap: 0.55rem;
+font-size: 0.85rem; margin-bottom: 1.3rem;
+color: #555;
+}
+.chk input { accent-color: var(--rose); }
+
+/* Button */
+button {
+width: 100%;
+padding: 0.9rem 1rem;
+font-size: 1.05rem;
+font-weight: 600;
+border: none;
+border-radius: 0.55rem;
+color: #fff;
+background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
+cursor: pointer;
+transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(255, 77, 109, 0.3); }
+button:active { transform: translateY(0); box-shadow: none; }
+
+/* Alt link */
+.alt {
+margin-top: 1.4rem;
+font-size: 0.9rem;
+text-align: center;
+}
+.alt a {
+color: var(--rose);
+font-weight: 600;
+text-decoration: none;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 900px) {
+.side-image { display: none; }
+.form-panel { flex-basis: 100%; padding: 4rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- Left-hand image panel -->
+<section class="side-image" aria-label="decorative">
+<img
+src="img/Menstrual-Cycle-1.jpg"
+alt="Menstrual cycle illustration"
+/>
+<h1 class="brand" data-i18n="smartTracker">Smart Menstrual Tracker</h1>
+<div class="description">
+</div>
+</section>
+
+<!-- Glassy registration card -->
+<section class="form-panel">
+<form class="card" action="register.php" method="post" autocomplete="off">
+<h2 data-i18n="createAccount">Create Your Account</h2>
+
+<label class="fld">
+<span data-i18n="fullName">Full name</span>
+<input type="text" name="name" placeholder="name" required />
+</label>
+
+<label class="fld">
+<span data-i18n="email">Email</span>
+<input type="email" name="email" placeholder="email" required />
+</label>
+
+<label class="fld">
+<span data-i18n="password">Password</span>
+<input type="password" name="password" placeholder="••••••••" required minlength="6" />
+</label>
+
+<label class="fld">
+<span data-i18n="confirmPassword">Confirm password</span>
+<input type="password" name="confirm_password" placeholder="Re-enter password" required minlength="6" />
+</label>
+
+<label class="fld">
+<span data-i18n="phoneNumber">Phone number (for SMS reminders)</span>
+<input type="tel" name="phone_number" placeholder="+1234567890" pattern="[\+]?[0-9\s\-\(\)]+" />
+</label>
+
+<label class="chk">
+<input type="checkbox" required />
+<span data-i18n="agree">I agree to the Terms &amp; Privacy</span>
+</label>
+
+<?php if (isset($_GET['error'])): ?>
+  <div id="regMsg" style="color:#b00;margin-bottom:10px;">
+    <?php echo htmlspecialchars($_GET['error']); ?>
+  </div>
+<?php endif; ?>
+<button type="submit" data-i18n="signUp">Sign Up</button>
+
+<p class="alt">
+<span data-i18n="alreadyAccount">Already have an account?</span>
+<a href="login.html" data-i18n="loginInstead">Log in instead</a>
+</p>
+</form>
+</section>
+
+</div>
+<script>
+const translations = {
+  en: {
+    smartTracker: "Smart Menstrual Tracker",
+    periodCompanion: "Your Personal Period Companion",
+    desc1: "Smart Menstrual Tracker is designed to help individuals monitor their monthly periods, ovulation and fertility patterns. It records cycle dates, symptoms and flow intensity, providing predictions for upcoming periods and fertile windows.",
+    desc2: "Take control of your reproductive health with our comprehensive tracking system.",
+    createAccount: "Create Your Account",
+    fullName: "Full name",
+    email: "Email",
+    password: "Password",
+    confirmPassword: "Confirm password",
+    phoneNumber: "Phone number (for SMS reminders)",
+    agree: "I agree to the Terms & Privacy",
+    signUp: "Sign Up",
+    alreadyAccount: "Already have an account?",
+    loginInstead: "Log in instead"
+  },
+  sw: {
+    smartTracker: "Smart Menstrual Tracker",
+    periodCompanion: "Msaidizi Wako wa Hedhi Binafsi",
+    desc1: "Kifuatiliaji Mahiri kimeundwa kusaidia watu kufuatilia hedhi zao za kila mwezi, ovulesheni na kipindi cha rutuba. Kinaweka rekodi za tarehe za mzunguko, dalili na ukali wa damu, na kutoa utabiri wa hedhi na dirisha la rutuba linalofuata.",
+    desc2: "Chukua udhibiti wa afya yako ya uzazi kwa mfumo wetu kamili wa ufuatiliaji.",
+    createAccount: "Fungua Akaunti Yako",
+    fullName: "Jina kamili",
+    email: "Barua pepe",
+    password: "Nenosiri",
+    confirmPassword: "Thibitisha nenosiri",
+    phoneNumber: "Nambari ya simu (kwa ukumbusho wa SMS)",
+    agree: "Nakubali Sheria na Faragha",
+    signUp: "Jisajili",
+    alreadyAccount: "Tayari una akaunti?",
+    loginInstead: "Ingia badala yake"
+  }
+};
+function applyLanguage() {
+  const lang = localStorage.getItem("language") || "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+}
+document.addEventListener("DOMContentLoaded", applyLanguage);
+</script>
+</body>
+</html>

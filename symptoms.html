@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Symptoms & Health Log</title>
+  <style>
+    body {
+      background: #f7f7fa;
+      font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 24px 8px 48px 8px;
+    }
+    h1, h2, h3 {
+      font-weight: 800;
+      margin: 0 0 12px 0;
+      color: #222;
+    }
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 24px;
+      margin-bottom: 10px;
+    }
+    .section {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 2px 8px rgba(30,136,229,0.04);
+      padding: 18px 14px 14px 14px;
+      margin-bottom: 18px;
+    }
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #222;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f3e8fd;
+      color: #7c3aed;
+      border-radius: 18px;
+      padding: 7px 16px 7px 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: background 0.2s, color 0.2s;
+      box-shadow: 0 1px 2px rgba(124,58,237,0.04);
+    }
+    .pill.selected {
+      background: #7c3aed;
+      color: #fff;
+    }
+    .pill.orange, .pill.orange.selected {
+      background: #fff7ed;
+      color: #fb923c;
+    }
+    .pill.orange.selected {
+      background: #fb923c;
+      color: #fff;
+    }
+    .pill.pink, .pill.pink.selected {
+      background: #ffe4ef;
+      color: #f472b6;
+    }
+    .pill.pink.selected {
+      background: #f472b6;
+      color: #fff;
+    }
+    .pill.red, .pill.red.selected {
+      background: #ffe4e6;
+      color: #ef4444;
+    }
+    .pill.red.selected {
+      background: #ef4444;
+      color: #fff;
+    }
+    .pill.gray, .pill.gray.selected {
+      background: #f3f4f6;
+      color: #6b7280;
+    }
+    .pill.gray.selected {
+      background: #6b7280;
+      color: #fff;
+    }
+    .pill svg {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+    }
+    .section + .section {
+      margin-top: 0;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 12px 2px 32px 2px; }
+      h1 { font-size: 1.3rem; }
+      .section { padding: 12px 4px 10px 4px; }
+      .pill { font-size: 0.95rem; padding: 6px 10px 6px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Today</h1>
+    <div style="color:#888;font-size:1rem;margin-bottom:18px;">Cycle day 23</div>
+
+    <!-- Vaginal Discharge -->
+    <div class="section">
+      <div class="section-title">Vaginal discharge</div>
+      <div class="pills">
+        <button class="pill pink"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#e9d5ff"/><path d="M8 12h8" stroke="#a21caf" stroke-width="2"/></svg>No discharge</button>
+        <button class="pill pink"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="9" fill="#f3e8fd"/><ellipse cx="12" cy="12" rx="4" ry="6" fill="#a21caf" opacity=".2"/></svg>Creamy</button>
+        <button class="pill pink"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="9" fill="#e0e7ff"/><ellipse cx="12" cy="12" rx="4" ry="6" fill="#2563eb" opacity=".2"/></svg>Watery</button>
+        <button class="pill pink"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="9" fill="#fef9c3"/><ellipse cx="12" cy="12" rx="4" ry="6" fill="#f59e42" opacity=".2"/></svg>Sticky</button>
+        <button class="pill pink"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="9" fill="#f1f5f9"/><ellipse cx="12" cy="12" rx="4" ry="6" fill="#a3a3a3" opacity=".2"/></svg>Egg white</button>
+        <button class="pill pink"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#fca5a5"/><rect x="10" y="10" width="4" height="4" fill="#b91c1c"/></svg>Spotting</button>
+        <button class="pill pink"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="9" fill="#f3e8fd"/><ellipse cx="12" cy="12" rx="4" ry="6" fill="#a21caf"/></svg>Unusual</button>
+        <button class="pill pink"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#f3e8fd"/><circle cx="12" cy="12" r="3" fill="#a21caf"/><circle cx="16" cy="16" r="2" fill="#a21caf" opacity=".3"/></svg>Clumpy white</button>
+        <button class="pill pink"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="7" ry="9" fill="#e5e7eb"/><ellipse cx="12" cy="12" rx="4" ry="6" fill="#6b7280"/></svg>Gray</button>
+      </div>
+    </div>
+
+    <!-- Digestion and Stool -->
+    <div class="section">
+      <div class="section-title">Digestion and stool</div>
+      <div class="pills">
+        <button class="pill pink"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#fca5a5"/><path d="M8 16c1-2 7-2 8 0" stroke="#b91c1c" stroke-width="2" fill="none"/></svg>Nausea</button>
+        <button class="pill pink"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="#f3e8fd"/><ellipse cx="12" cy="15" rx="5" ry="3" fill="#a21caf"/></svg>Bloating</button>
+        <button class="pill pink"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="6" fill="#fde68a"/><ellipse cx="12" cy="12" rx="4" ry="3" fill="#92400e"/></svg>Constipation</button>
+        <button class="pill pink"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8" ry="6" fill="#fca5a5"/><ellipse cx="12" cy="12" rx="4" ry="3" fill="#b91c1c"/></svg>Diarrhea</button>
+      </div>
+    </div>
+
+    <!-- Pregnancy Test -->
+    <div class="section">
+      <div class="section-title">Pregnancy test</div>
+      <div class="pills">
+        <button class="pill orange"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="4" rx="2" fill="#fdba74"/></svg>Didn't take tests</button>
+        <button class="pill orange"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="4" rx="2" fill="#fbbf24"/><rect x="10" y="12" width="4" height="2" fill="#fff"/></svg>Positive</button>
+        <button class="pill orange"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="4" rx="2" fill="#fbbf24"/></svg>Negative</button>
+        <button class="pill orange"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="4" rx="2" fill="#fdba74"/><rect x="12" y="12" width="2" height="2" fill="#fff"/></svg>Faint line</button>
+      </div>
+    </div>
+
+    <!-- Mood -->
+    <div class="section">
+      <div class="section-title">Mood</div>
+      <div class="pills">
+        <button class="pill orange"><span>😌</span>Calm</button>
+        <button class="pill orange"><span>😊</span>Happy</button>
+        <button class="pill orange"><span>⚡</span>Energetic</button>
+        <button class="pill orange"><span>😋</span>Frisky</button>
+        <button class="pill orange"><span>😕</span>Mood swings</button>
+        <button class="pill orange"><span>😠</span>Irritated</button>
+        <button class="pill orange"><span>😢</span>Sad</button>
+        <button class="pill orange"><span>😟</span>Anxious</button>
+        <button class="pill orange"><span>😞</span>Depressed</button>
+        <button class="pill orange"><span>😔</span>Feeling guilty</button>
+        <button class="pill orange"><span>🤯</span>Obsessive thoughts</button>
+        <button class="pill orange"><span>🩹</span>Low energy</button>
+        <button class="pill orange"><span>😐</span>Apathetic</button>
+        <button class="pill orange"><span>😕</span>Confused</button>
+        <button class="pill orange"><span>😣</span>Very self-critical</button>
+      </div>
+    </div>
+
+    <!-- Symptoms -->
+    <div class="section">
+      <div class="section-title">Symptoms</div>
+      <div class="pills">
+        <button class="pill pink"><span>👍</span>Everything is fine</button>
+        <button class="pill pink"><span>🩸</span>Cramps</button>
+        <button class="pill pink"><span>👙</span>Tender breasts</button>
+        <button class="pill pink"><span>🤕</span>Headache</button>
+        <button class="pill pink"><span>🧖‍♀️</span>Acne</button>
+        <button class="pill pink"><span>💢</span>Backache</button>
+        <button class="pill pink"><span>🔋</span>Fatigue</button>
+        <button class="pill pink"><span>🍔</span>Cravings</button>
+        <button class="pill pink"><span>🌙</span>Insomnia</button>
+        <button class="pill pink"><span>🤕</span>Abdominal pain</button>
+        <button class="pill pink"><span>🙆‍♀️</span>Vaginal itching</button>
+        <button class="pill pink"><span>💧</span>Vaginal dryness</button>
+      </div>
+    </div>
+
+    <!-- Sex and Sex Drive -->
+    <div class="section">
+      <div class="section-title">Sex and sex drive</div>
+      <div class="pills">
+        <button class="pill red"><span>🚫</span>Didn't have sex</button>
+        <button class="pill red"><span>🛡️</span>Protected sex</button>
+        <button class="pill red"><span>❤️</span>Unprotected sex</button>
+        <button class="pill red"><span>🔥</span>High sex drive</button>
+        <button class="pill red"><span>😐</span>Neutral sex drive</button>
+        <button class="pill red"><span>💤</span>Low sex drive</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Allow users to select/deselect pill buttons
+    document.querySelectorAll('.pill').forEach(function(pill) {
+      pill.addEventListener('click', function() {
+        pill.classList.toggle('selected');
+      });
+    });
+  </script>
+</body>
+</html>

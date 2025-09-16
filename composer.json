@@ -1,0 +1,17 @@
+{
+    "name": "menstrual-tracker/sms-reminders",
+    "description": "SMS reminder system for menstrual cycle tracker",
+    "type": "project",
+    "require": {
+        "php": ">=7.4",
+        "twilio/sdk": "^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "php -l sms_service.php"
+    }
+} 

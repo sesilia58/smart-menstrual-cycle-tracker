@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Info Cards with Images</title>
+
+<style>
+/* ---------- quick-tune variables ---------- */
+:root {
+--font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+--radius: 14px;
+--gutter: 1.25rem;
+--padY: 1.8rem;
+--padX: 1.7rem;
+
+--clr-mission: #efe7e5;
+--clr-expertise: #007b6e;
+--clr-privacy: #f9dac9;
+}
+
+/* ---------- reset ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-family);
+  background: #ffe4ec; /* pale pink */
+  padding: 1.5rem;
+  display: flex;
+  justify-content: flex-start; /* align content to left */
+  position: relative;
+}
+
+.diagonal-watermark {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-30deg);
+  font-size: 10vw; /* Larger font size */
+  color: #e75480; /* Darker pink */
+  opacity: 0.35; /* More visible */
+  pointer-events: none;
+  z-index: 0;
+  font-family: 'Playfair Display', serif;
+  user-select: none;
+  white-space: nowrap;
+  width: 120vw;
+  text-align: center;
+}
+
+.cards {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin-left: 0;
+  margin-right: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  align-items: flex-start;
+}
+
+/* ---------- layout ---------- */
+.cards {
+width:min(560px, 100%);
+display:flex;
+flex-direction:column;
+gap:var(--gutter);
+}
+
+/* ---------- card ---------- */
+.card {
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:var(--padY) var(--padX);
+border-radius:var(--radius);
+overflow:hidden; /* keeps image corners rounded */
+color:#000;
+}
+
+.card h2 { font-size:1.35rem; margin-bottom:.6rem; }
+.card p { margin-bottom:1.2rem; max-width:60%; }
+.card a { font-weight:600; text-decoration:none; color:inherit; }
+.card a:hover { text-decoration:underline; }
+
+/* ---------- image area ---------- */
+.card .art img {
+width:155px;
+max-height:135px;
+object-fit:contain; /* keeps aspect ratio, no stretching */
+display:block;
+}
+
+/* ---------- colours per card ---------- */
+.card.mission { background:var(--clr-mission); }
+.card.expertise { background:var(--clr-expertise); color:#fff; }
+.card.privacy { background:var(--clr-privacy); }
+
+/* ---------- responsive tweaks ---------- */
+@media (max-width: 600px) {
+.card { flex-direction:column; text-align:left; }
+.card p { max-width:100%; }
+.card .art img { width:100%; height:auto; margin-top:1rem; }
+}
+
+.card {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 2.5rem 2rem 2.5rem 1.5rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: #000;
+  min-width: 800px;
+  max-width: 1200px;
+  width: 100%;
+  min-height: 450px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.07);
+  background: #fff;
+}
+
+.card .text {
+  flex: 1.5;
+  text-align: left;
+  padding-right: 2rem;
+}
+
+.card .art {
+  flex: 1.5;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.card .art img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+}
+
+@media (max-width: 900px) {
+  .card {
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+    padding: 2rem 1rem;
+  }
+  .card .text {
+    padding-right: 0;
+    margin-bottom: 1.5rem;
+  }
+  .card .art img {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="diagonal-watermark" data-i18n="smartTracker">Smart Menstrual Tracker</div>
+
+<section class="cards">
+
+<!-- CARD 1: Mission & Values -->
+<article class="card mission">
+<div class="text">
+<h2 data-i18n="missionTitle">Our mission &amp; values</h2>
+<p data-i18n="missionText">Make women feel more empowered about their health and well-being.  At Smart Menstrual Tracker, our purpose is to build a better future for female health by helping you harness the power of your body signals.
+  We're the world's most popular female health app, helping  women and people who have periods understand their bodies better at every stage of their health journey from their first period through to getting pregnant</p>
+
+</div>
+<div class="art">
+<img src="img/menstrual6.jpg"
+alt="Illustration of diverse women discussing health">
+</div>
+</article>
+
+<!-- CARD 2: Privacy & Security (skip medical expertise, add illustration) -->
+<article class="card privacy">
+<div class="text">
+<h2 data-i18n="privacyTitle">Privacy &amp; security</h2>
+<p data-i18n="privacyText">Learn about what data we collect and how you can manage it. You can be confident that you are in control of your data when you use smart menstrual tracker
+Smart Menstrual Tracker is a leader in the privacy space. We encrypt all your information, and offer features like Anonymous Mode that redefine the way you secure your data.
+  Your body. Your data. Period.</p>
+</div>
+<div class="art">
+<img src="img/mensrual3.jpg"
+alt="Illustration of document, magnifier and shield">
+</div>
+</article>
+
+
+</section>
+
+<script>
+const translations = {
+  en: {
+    smartTracker: "Smart Menstrual Tracker",
+    missionTitle: "Our mission & values",
+    missionText: "Make women feel more empowered about their health and well-being.  At Smart Menstrual Tracker, our purpose is to build a better future for female health by helping you harness the power of your body signals. We're the world's most popular female health app, helping  women and people who have periods understand their bodies better at every stage of their health journey from their first period through to getting pregnant",
+    privacyTitle: "Privacy & security",
+    privacyText: "Learn about what data we collect and how you can manage it. You can be confident that you are in control of your data when you use smart menstrual tracker Smart Menstrual Tracker is a leader in the privacy space. We encrypt all your information, and offer features like Anonymous Mode that redefine the way you secure your data. Your body. Your data. Period."
+  },
+  sw: {
+    smartTracker: "Kifuatiliaji Mahiri",
+    missionTitle: "Dhamira na Maadili Yetu",
+    missionText: "Wafanya wanawake wajisikie wenye nguvu zaidi kuhusu afya na ustawi wao. Katika Kifuatiliaji Mahiri, lengo letu ni kujenga mustakabali bora wa afya ya wanawake kwa kukusaidia kutumia ishara za mwili wako. Sisi ni programu maarufu zaidi ya afya ya wanawake duniani, tukiwasaidia wanawake na watu wenye hedhi kuelewa miili yao vyema katika kila hatua ya safari yao ya afya, kuanzia hedhi ya kwanza hadi kupata ujauzito.",
+    privacyTitle: "Faragha na Usalama",
+    privacyText: "Jifunze kuhusu data tunazokusanya na jinsi unavyoweza kuzidhibiti. Unaweza kuwa na uhakika kuwa unadhibiti data zako unapotumia Kifuatiliaji Mahiri. Kifuatiliaji Mahiri ni kiongozi katika eneo la faragha. Tunaficha taarifa zako zote, na tunatoa vipengele kama Hali ya Kutokujulikana vinavyobadilisha jinsi unavyolinda data zako. Mwili wako. Data zako. Hedhi."
+  }
+};
+function applyLanguage() {
+  const lang = localStorage.getItem("language") || "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (translations[lang] && translations[lang][key]) {
+      el.textContent = translations[lang][key];
+    }
+  });
+}
+document.addEventListener("DOMContentLoaded", applyLanguage);
+</script>
+</body>
+</html>
